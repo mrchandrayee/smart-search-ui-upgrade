@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium smart search UI with product suggestions, trending searches and live filtering.">
+<title>Smart Search UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>SMART SEARCH UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo basic-demo">
+    <h2>BASIC SMART SEARCH UI</h2>
+    <div class="basic-shell">
+      <form class="basic-search" id="basic-form">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="basic-input" type="search" placeholder="Search products..." autocomplete="off" aria-label="Search products">
+        <button class="basic-submit" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      </form>
+      <div class="basic-result" id="basic-result" aria-live="polite">
+        <div class="empty-basic"><span class="empty-symbol">⌕</span><small>No products found</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM SMART SEARCH UI</h2>
+    <div class="premium-shell" id="premium-shell">
+      <form class="premium-search" id="premium-form">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="premium-input" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Premium product search">
+        <button type="button" class="clear-btn" id="clear-btn" aria-label="Clear search" hidden>×</button>
+        <button class="premium-submit" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      </form>
+
+      <div class="dropdown" id="premium-dropdown">
+        <section class="dropdown-section top-products">
+          <h3><span class="section-icon sparkle">✧</span>Top Products</h3>
+          <div id="premium-results" class="results-list"></div>
+        </section>
+        <section class="dropdown-section">
+          <h3><svg class="section-svg" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Search Suggestions</h3>
+          <div class="chips" id="suggestions">
+            <button type="button">headphones</button><button type="button">headset</button><button type="button">headband</button><button type="button">head massager</button>
+          </div>
+        </section>
+        <section class="dropdown-section trending-section">
+          <h3><span class="section-icon flame">♨</span>Trending Searches</h3>
+          <div class="chips trending-chips" id="trending">
+            <button type="button">⌕ &nbsp;Wireless Headphones</button><button type="button">⌕ &nbsp;Smart Watch</button><button type="button">⌕ &nbsp;Running Shoes</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript source preview">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;div class="premium-search-widget"&gt;
+  &lt;div class="premium-search-box"&gt;
+    &lt;svg class="search-icon"&gt;...&lt;/svg&gt;
+    &lt;input type="text"
+      placeholder="Search anything..."
+      autocomplete="off"&gt;
+    &lt;button class="clear-btn"&gt;×&lt;/button&gt;
+    &lt;button class="search-btn"&gt;⌕&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-dropdown"&gt;
+    &lt;section class="top-products"&gt;&lt;/section&gt;
+    &lt;section class="suggestions"&gt;&lt;/section&gt;
+    &lt;section class="trending"&gt;&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.premium-search-box {
+  background: linear-gradient(#fff,#fff);
+  padding: 10px;
+  border: 1px solid #e9e3fc;
+  border-radius: 110px;
+  box-shadow: 0 0 0 3px #f3edff;
+}
+.premium-dropdown {
+  animation: dropdownReveal .4s
+    cubic-bezier(.2,.8,.2,1) both;
+}
+.premium-product {
+  border-radius: 14px;
+  padding: 10px;
+  background: #fff;
+}
+.suggestion-chip:hover {
+  border-color: #7845ed;
+  background: #f4edff;
+}</code></pre></article>
+    <article class="code-panel wide"><header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header><pre><code>const query = premiumInput.value.trim().toLowerCase();
+const matches = products.filter(product =>
+  product.name.toLowerCase().includes(query)
+);
+premiumDropdown.hidden = !query;
+renderProducts(matches);
+clearButton.hidden = !query;
+
+function selectSuggestion(value) {
+  premiumInput.value = value;
+  premiumInput.dispatchEvent(new Event("input"));
+}</code></pre></article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
